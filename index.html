@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مدد پورٹل</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,"Noto Nastaliq Urdu",sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+    min-height:100vh;
+}
+
+.header{
+    background:linear-gradient(135deg,#155eef,#4f8cff);
+    color:white;
+    padding:25px 18px 60px;
+    border-radius:0 0 30px 30px;
+}
+
+.header-content{
+    max-width:900px;
+    margin:auto;
+}
+
+.logo{
+    width:55px;
+    height:55px;
+    border-radius:17px;
+    background:rgba(255,255,255,.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.header h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.header p{
+    font-size:15px;
+    line-height:1.9;
+    opacity:.95;
+}
+
+.container{
+    max-width:900px;
+    margin:-35px auto 40px;
+    padding:0 14px;
+}
+
+.section-title{
+    font-size:21px;
+    margin:25px 0 14px;
+}
+
+.update-card{
+    background:white;
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.update-card h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.update-card p{
+    color:#5d6678;
+    line-height:1.9;
+}
+
+.update-image{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:13px;
+    margin-top:12px;
+    display:block;
+}
+
+.form-card{
+    background:white;
+    border-radius:22px;
+    padding:22px;
+    box-shadow:0 5px 25px rgba(0,0,0,.07);
+}
+
+.form-heading{
+    margin-bottom:22px;
+}
+
+.form-heading h2{
+    font-size:23px;
+    margin-bottom:7px;
+}
+
+.form-heading p{
+    color:#687386;
+    font-size:14px;
+}
+
+.form-section{
+    margin-bottom:23px;
+}
+
+.form-section-title{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:14px;
+    padding-bottom:9px;
+    border-bottom:1px solid #e8edf5;
+}
+
+label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+input,
+select{
+    width:100%;
+    border:1px solid #d9e0eb;
+    background:#fafbfd;
+    border-radius:12px;
+    padding:13px 14px;
+    margin-bottom:15px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#377dff;
+    background:white;
+    box-shadow:0 0 0 3px rgba(55,125,255,.10);
+}
+
+.upload-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.upload-box{
+    border:2px dashed #cdd8ea;
+    border-radius:15px;
+    padding:18px 10px;
+    text-align:center;
+    background:#fafcff;
+    cursor:pointer;
+}
+
+.upload-box .icon{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.upload-box strong{
+    display:block;
+    font-size:14px;
+}
+
+.upload-box small{
+    display:block;
+    color:#7a8496;
+    margin-top:5px;
+}
+
+.upload-box input{
+    display:none;
+}
+
+.file-name{
+    color:#155eef;
+    font-size:12px;
+    margin-top:8px;
+    word-break:break-word;
+}
+
+.submit-btn{
+    width:100%;
+    border:0;
+    border-radius:14px;
+    padding:15px;
+    background:linear-gradient(135deg,#155eef,#4f8cff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+}
+
+.message{
+    margin-top:15px;
+    padding:13px;
+    border-radius:10px;
+    text-align:center;
+    display:none;
+    line-height:1.8;
+}
+
+.message.success{
+    display:block;
+    background:#e9f9ef;
+    color:#147a3c;
+}
+
+.message.error{
+    display:block;
+    background:#fff0f0;
+    color:#c62828;
+}
+
+.footer{
+    text-align:center;
+    color:#7b8493;
+    font-size:13px;
+    padding:10px 15px 30px;
+}
+
+@media(max-width:600px){
+
+    .header h1{
+        font-size:24px;
+    }
+
+    .form-card{
+        padding:17px;
+    }
+
+    .upload-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-content">
+
+        <div class="logo">🤝</div>
+
+        <h1>مدد پورٹل</h1>
+
+        <p>
+            مستحق افراد اپنی مدد کے لیے اپنی درخواست آسانی
+            سے جمع کریں۔
+        </p>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =========================
+     UPDATES
+========================= -->
+
+<h2 class="section-title">
+📢 تازہ معلومات
+</h2>
+
+<div id="updatesList">
+
+    <div class="update-card">
+
+        <p>
+            معلومات لوڈ ہو رہی ہیں...
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     APPLICATION
+========================= -->
+
+<h2 class="section-title">
+📝 مدد کے لیے درخواست
+</h2>
+
+<div class="form-card">
+
+    <div class="form-heading">
+
+        <h2>
+            درخواست فارم
+        </h2>
+
+        <p>
+            براہ کرم اپنی معلومات درست درج کریں۔
+        </p>
+
+    </div>
+
+
+<form id="applicationForm">
+
+
+<!-- =========================
+     PERSONAL
+========================= -->
+
+<div class="form-section">
+
+    <div class="form-section-title">
+        👤 ذاتی معلومات
+    </div>
+
+
+    <label>
+        نام *
+    </label>
+
+    <input
+        type="text"
+        id="full_name"
+        placeholder="اپنا مکمل نام لکھیں"
+        required
+    >
+
+
+    <label>
+        والد / شوہر کا نام
+    </label>
+
+    <input
+        type="text"
+        id="father_husband_name"
+        placeholder="والد یا شوہر کا نام"
+    >
+
+</div>
+
+
+<!-- =========================
+     LOCATION
+========================= -->
+
+<div class="form-section">
+
+    <div class="form-section-title">
+        📍 پتہ اور رابطہ
+    </div>
+
+
+    <label>
+        ضلع *
+    </label>
+
+    <input
+        type="text"
+        id="district"
+        placeholder="اپنا ضلع لکھیں"
+        required
+    >
+
+
+    <label>
+        شہر *
+    </label>
+
+    <input
+        type="text"
+        id="city"
+        placeholder="اپنا شہر لکھیں"
+        required
+    >
+
+
+    <label>
+        موبائل نمبر *
+    </label>
+
+    <input
+        type="tel"
+        id="mobile_number"
+        placeholder="03XXXXXXXXX"
+        required
+    >
+
+
+    <label>
+        رابطہ نمبر
+    </label>
+
+    <input
+        type="tel"
+        id="contact_number"
+        placeholder="رابطہ نمبر"
+    >
+
+</div>
+
+
+<!-- =========================
+     HELP
+========================= -->
+
+<div class="form-section">
+
+    <div class="form-section-title">
+        ❤️ مدد کی تفصیلات
+    </div>
+
+
+    <label>
+        کس قسم کی مدد چاہیے؟ *
+    </label>
+
+
+    <select
+        id="help_type"
+        required
+    >
+
+        <option value="">
+            مدد کی قسم منتخب کریں
+        </option>
+
+        <option value="مالی مدد">
+            مالی مدد
+        </option>
+
+        <option value="طبی مدد">
+            طبی مدد
+        </option>
+
+        <option value="تعلیمی مدد">
+            تعلیمی مدد
+        </option>
+
+        <option value="راشن">
+            راشن
+        </option>
+
+        <option value="کاروباری مدد">
+            کاروباری مدد
+        </option>
+
+        <option value="دیگر">
+            دیگر
+        </option>
+
+    </select>
+
+
+    <label>
+        کتنی مدد چاہیے؟
+    </label>
+
+
+    <input
+        type="number"
+        id="help_amount"
+        placeholder="رقم درج کریں"
+        min="0"
+    >
+
+</div>
+
+
+<!-- =========================
+     BANK PICTURES
+========================= -->
+
+<div class="form-section">
+
+    <div class="form-section-title">
+        🏦 بینک کی تصاویر
+    </div>
+
+
+    <label>
+        بینک کی تصاویر *
+    </label>
+
+
+    <div class="upload-grid">
+
+
+        <label class="upload-box">
+
+            <div class="icon">
+                📷
+            </div>
+
+            <strong>
+                تصویر 1 منتخب کریں
+            </strong>
+
+            <small>
+                Gallery سے تصویر منتخب کریں
+            </small>
+
+            <input
+                type="file"
+                id="bank_picture_1"
+                accept="image/*"
+                required
+            >
+
+            <div
+                class="file-name"
+                id="fileName1">
+            </div>
+
+        </label>
+
+
+        <label class="upload-box">
+
+            <div class="icon">
+                📷
+            </div>
+
+            <strong>
+                تصویر 2 منتخب کریں
+            </strong>
+
+            <small>
+                Gallery سے تصویر منتخب کریں
+            </small>
+
+            <input
+                type="file"
+                id="bank_picture_2"
+                accept="image/*"
+                required
+            >
+
+            <div
+                class="file-name"
+                id="fileName2">
+            </div>
+
+        </label>
+
+
+    </div>
+
+</div>
+
+
+<button
+    type="submit"
+    class="submit-btn"
+    id="submitBtn">
+
+    درخواست جمع کریں
+
+</button>
+
+
+<div
+    id="message"
+    class="message">
+</div>
+
+
+</form>
+
+</div>
+
+</main>
+
+
+<footer class="footer">
+    مدد پورٹل © 2026
+</footer>
+
+
+<script>
+
+/* =====================================
+   SUPABASE
+===================================== */
+
+const SUPABASE_URL =
+"https://wollfxctbgbpmevwfxym.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_CtjXqXR66iZcwhgqv5EmNw_e1-asHix";
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+/* =====================================
+   UPDATE IMAGE BUCKET
+===================================== */
+
+const UPDATE_BUCKET = "updates";
+
+
+/* =====================================
+   FILE NAME DISPLAY
+===================================== */
+
+document
+.getElementById("bank_picture_1")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    document
+    .getElementById("fileName1")
+    .textContent =
+    file ? file.name : "";
+
+});
+
+
+document
+.getElementById("bank_picture_2")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    document
+    .getElementById("fileName2")
+    .textContent =
+    file ? file.name : "";
+
+});
+
+
+/* =====================================
+   LOAD UPDATES
+===================================== */
+
+async function loadUpdates(){
+
+    const box =
+        document.getElementById(
+            "updatesList"
+        );
+
+
+    const result =
+        await supabaseClient
+        .from("updates")
+        .select("*")
+        .order(
+            "created_at",
+            {
+                ascending:false
+            }
+        );
+
+
+    if(result.error){
+
+        console.error(
+            "UPDATES ERROR:",
+            result.error
+        );
+
+
+        box.innerHTML = `
+            <div class="update-card">
+                <p>
+                    معلومات لوڈ نہیں ہو سکیں۔
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    if(
+        !result.data ||
+        result.data.length === 0
+    ){
+
+        box.innerHTML = `
+            <div class="update-card">
+                <p>
+                    ابھی کوئی نئی اطلاع موجود نہیں۔
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    box.innerHTML = "";
+
+
+    result.data.forEach(update => {
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "update-card";
+
+
+        /* TITLE */
+
+        if(update.title){
+
+            const title =
+                document.createElement("h3");
+
+            title.textContent =
+                update.title;
+
+            card.appendChild(title);
+
+        }
+
+
+        /* CONTENT */
+
+        if(update.content){
+
+            const content =
+                document.createElement("p");
+
+            content.textContent =
+                update.content;
+
+            card.appendChild(content);
+
+        }
+
+
+        /* IMAGE */
+
+        if(update.image_url){
+
+            const image =
+                document.createElement("img");
+
+            image.className =
+                "update-image";
+
+            image.alt =
+                "Update";
+
+            /*
+             * Database میں image_url
+             * صرف path ہے۔
+             *
+             * مثال:
+             * updates/123-photo.jpg
+             */
+
+            const {
+                data
+            } =
+            supabaseClient
+            .storage
+            .from(UPDATE_BUCKET)
+            .getPublicUrl(
+                update.image_url
+            );
+
+
+            if(
+                data &&
+                data.publicUrl
+            ){
+
+                image.src =
+                    data.publicUrl;
+
+            }
+
+
+            /* اگر image load نہ ہو */
+
+            image.onerror =
+                function(){
+
+                    console.error(
+                        "Update image load failed:",
+                        update.image_url
+                    );
+
+                    this.style.display =
+                        "none";
+
+                };
+
+
+            card.appendChild(image);
+
+        }
+
+
+        box.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   SUBMIT APPLICATION
+===================================== */
+
+document
+.getElementById("applicationForm")
+.addEventListener(
+    "submit",
+    async function(e){
+
+        e.preventDefault();
+
+
+        const btn =
+            document.getElementById(
+                "submitBtn"
+            );
+
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+
+        btn.disabled = true;
+
+        btn.textContent =
+            "درخواست جمع ہو رہی ہے...";
+
+
+        message.className =
+            "message";
+
+        message.textContent =
+            "";
+
+
+        try{
+
+            /* =====================
+               FILES
+            ===================== */
+
+            const picture1 =
+                document
+                .getElementById(
+                    "bank_picture_1"
+                )
+                .files[0];
+
+
+            const picture2 =
+                document
+                .getElementById(
+                    "bank_picture_2"
+                )
+                .files[0];
+
+
+            if(
+                !picture1 ||
+                !picture2
+            ){
+
+                throw new Error(
+                    "دونوں تصاویر منتخب کرنا ضروری ہے۔"
+                );
+
+            }
+
+
+            /* =====================
+               FILE SIZE
+            ===================== */
+
+            if(
+                picture1.size >
+                5 * 1024 * 1024 ||
+
+                picture2.size >
+                5 * 1024 * 1024
+            ){
+
+                throw new Error(
+                    "ہر تصویر 5MB سے کم ہونی چاہیے۔"
+                );
+
+            }
+
+
+            /* =====================
+               UNIQUE FOLDER
+            ===================== */
+
+            const folder =
+                Date.now() +
+                "-" +
+                Math.random()
+                .toString(36)
+                .substring(2,10);
+
+
+            /* =====================
+               FILE PATHS
+            ===================== */
+
+            const path1 =
+                folder +
+                "/picture-1-" +
+                cleanFileName(
+                    picture1.name
+                );
+
+
+            const path2 =
+                folder +
+                "/picture-2-" +
+                cleanFileName(
+                    picture2.name
+                );
+
+
+            /* =====================
+               IMAGE 1
+            ===================== */
+
+            const upload1 =
+                await supabaseClient
+                .storage
+                .from("bank-documents")
+                .upload(
+                    path1,
+                    picture1,
+                    {
+                        cacheControl:"3600",
+                        upsert:false,
+                        contentType:
+                            picture1.type
+                    }
+                );
+
+
+            if(upload1.error){
+
+                throw new Error(
+                    "تصویر 1 upload نہیں ہوئی: " +
+                    upload1.error.message
+                );
+
+            }
+
+
+            /* =====================
+               IMAGE 2
+            ===================== */
+
+            const upload2 =
+                await supabaseClient
+                .storage
+                .from("bank-documents")
+                .upload(
+                    path2,
+                    picture2,
+                    {
+                        cacheControl:"3600",
+                        upsert:false,
+                        contentType:
+                            picture2.type
+                    }
+                );
+
+
+            if(upload2.error){
+
+                throw new Error(
+                    "تصویر 2 upload نہیں ہوئی: " +
+                    upload2.error.message
+                );
+
+            }
+
+
+            /* =====================
+               APPLICATION DATA
+               
+               bank_details جان بوجھ کر
+               شامل نہیں کیا گیا۔
+            ===================== */
+
+            const application = {
+
+                full_name:
+                    document
+                    .getElementById(
+                        "full_name"
+                    )
+                    .value
+                    .trim(),
+
+
+                father_husband_name:
+                    document
+                    .getElementById(
+                        "father_husband_name"
+                    )
+                    .value
+                    .trim() || null,
+
+
+                district:
+                    document
+                    .getElementById(
+                        "district"
+                    )
+                    .value
+                    .trim(),
+
+
+                city:
+                    document
+                    .getElementById(
+                        "city"
+                    )
+                    .value
+                    .trim(),
+
+
+                mobile_number:
+                    document
+                    .getElementById(
+                        "mobile_number"
+                    )
+                    .value
+                    .trim(),
+
+
+                contact_number:
+                    document
+                    .getElementById(
+                        "contact_number"
+                    )
+                    .value
+                    .trim() || null,
+
+
+                help_type:
+                    document
+                    .getElementById(
+                        "help_type"
+                    )
+                    .value,
+
+
+                help_amount:
+                    document
+                    .getElementById(
+                        "help_amount"
+                    )
+                    .value
+                    ?
+                    Number(
+                        document
+                        .getElementById(
+                            "help_amount"
+                        )
+                        .value
+                    )
+                    :
+                    null,
+
+
+                bank_picture_1:
+                    path1,
+
+
+                bank_picture_2:
+                    path2,
+
+
+                status:
+                    "Pending"
+
+            };
+
+
+            /* =====================
+               DATABASE INSERT
+            ===================== */
+
+            const insertResult =
+                await supabaseClient
+                .from("applications")
+                .insert(
+                    application
+                );
+
+
+            if(insertResult.error){
+
+                console.error(
+                    "APPLICATION ERROR:",
+                    insertResult.error
+                );
+
+
+                throw new Error(
+                    "Application database میں save نہیں ہوئی: " +
+                    insertResult.error.message
+                );
+
+            }
+
+
+            /* =====================
+               SUCCESS
+            ===================== */
+
+            message.className =
+                "message success";
+
+
+            message.textContent =
+                "آپ کی درخواست کامیابی سے جمع ہو گئی ہے۔";
+
+
+            document
+            .getElementById(
+                "applicationForm"
+            )
+            .reset();
+
+
+            document
+            .getElementById(
+                "fileName1"
+            )
+            .textContent = "";
+
+
+            document
+            .getElementById(
+                "fileName2"
+            )
+            .textContent = "";
+
+
+        }
+
+        catch(error){
+
+            console.error(
+                "SUBMIT ERROR:",
+                error
+            );
+
+
+            message.className =
+                "message error";
+
+
+            message.textContent =
+                error.message ||
+                "درخواست جمع نہیں ہو سکی۔";
+
+        }
+
+
+        btn.disabled = false;
+
+        btn.textContent =
+            "درخواست جمع کریں";
+
+    }
+);
+
+
+/* =====================================
+   CLEAN FILE NAME
+===================================== */
+
+function cleanFileName(name){
+
+    return name
+        .replace(
+            /[^a-zA-Z0-9._-]/g,
+            "-"
+        )
+        .substring(
+            0,
+            80
+        );
+
+}
+
+
+/* =====================================
+   START
+===================================== */
+
+loadUpdates();
+
+</script>
+
+</body>
+</html>
