@@ -1,7 +1,14 @@
-<!DOCTYPE html><html lang="ur" dir="rtl">
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مدد پورٹل</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مدد پورٹل</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
 *{
     box-sizing:border-box;
     margin:0;
@@ -247,9 +254,14 @@ select:focus{
     .upload-grid{
         grid-template-columns:1fr;
     }
-
 }
-</style></head><body><header class="header"><div class="header-content">
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="header-content">
 
     <div class="logo">🤝</div>
 
@@ -261,24 +273,41 @@ select:focus{
     </p>
 
 </div>
+</header>
 
-</header><main class="container"><!-- =========================
+
+<main class="container">
+
+<!-- =========================
      UPDATES
-========================= --><h2 class="section-title">
-📢 تازہ معلومات
-</h2><div id="updatesList"><div class="update-card">
+========================= -->
 
-    <p>
-        معلومات لوڈ ہو رہی ہیں...
-    </p>
+<h2 class="section-title">
+📢 تازہ معلومات
+</h2>
+
+<div id="updatesList">
+
+    <div class="update-card">
+        <p>
+            معلومات لوڈ ہو رہی ہیں...
+        </p>
+    </div>
 
 </div>
 
-</div><!-- =========================
+
+<!-- =========================
      APPLICATION
-========================= --><h2 class="section-title">
+========================= -->
+
+<h2 class="section-title">
 📝 مدد کے لیے درخواست
-</h2><div class="form-card"><div class="form-heading">
+</h2>
+
+<div class="form-card">
+
+<div class="form-heading">
 
     <h2>
         درخواست فارم
@@ -290,12 +319,18 @@ select:focus{
 
 </div>
 
-<form id="applicationForm"><!-- =========================
+
+<form id="applicationForm">
+
+<!-- =========================
      PERSONAL
-========================= --><div class="form-section"><div class="form-section-title">
+========================= -->
+
+<div class="form-section">
+
+<div class="form-section-title">
     👤 ذاتی معلومات
 </div>
-
 
 <label>
     نام *
@@ -319,9 +354,16 @@ select:focus{
     placeholder="والد یا شوہر کا نام"
 >
 
-</div><!-- =========================
+</div>
+
+
+<!-- =========================
      LOCATION
-========================= --><div class="form-section"><div class="form-section-title">
+========================= -->
+
+<div class="form-section">
+
+<div class="form-section-title">
     📍 پتہ اور رابطہ
 </div>
 
@@ -372,9 +414,16 @@ select:focus{
     placeholder="رابطہ نمبر"
 >
 
-</div><!-- =========================
+</div>
+
+
+<!-- =========================
      HELP
-========================= --><div class="form-section"><div class="form-section-title">
+========================= -->
+
+<div class="form-section">
+
+<div class="form-section-title">
     ❤️ مدد کی تفصیلات
 </div>
 
@@ -432,9 +481,16 @@ select:focus{
     min="0"
 >
 
-</div><!-- =========================
+</div>
+
+
+<!-- =========================
      BANK PICTURES
-========================= --><div class="form-section"><div class="form-section-title">
+========================= -->
+
+<div class="form-section">
+
+<div class="form-section-title">
     🏦 بینک کی تصاویر
 </div>
 
@@ -507,19 +563,37 @@ select:focus{
 
 </div>
 
-</div><button
+</div>
+
+
+<button
 type="submit"
 class="submit-btn"
 id="submitBtn">
 
 درخواست جمع کریں
 
-</button><div
+</button>
+
+
+<div
     id="message"
     class="message">
-</div></form></div></main><footer class="footer">
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+
+<footer class="footer">
     مدد پورٹل © 2026
-</footer><script>
+</footer>
+
+
+<script>
 
 /* =====================================
    SUPABASE
@@ -581,7 +655,6 @@ async function loadUpdates(){
             "updatesList"
         );
 
-
     try{
 
         const result =
@@ -602,7 +675,6 @@ async function loadUpdates(){
                 "UPDATES ERROR:",
                 result.error
             );
-
 
             box.innerHTML = `
                 <div class="update-card">
@@ -681,11 +753,8 @@ async function loadUpdates(){
 
             /* =====================
                IMAGE
-               
-               FIX:
-               update.html پہلے ہی
-               FULL PUBLIC URL save
-               کر رہا ہے۔
+               FULL PUBLIC URL
+               DIRECT DISPLAY
             ===================== */
 
             if(
@@ -704,8 +773,12 @@ async function loadUpdates(){
 
 
                 /*
-                 * Direct URL استعمال کریں۔
-                 * getPublicUrl() دوبارہ نہیں لگانا۔
+                 * IMPORTANT:
+                 * image_url میں پہلے ہی
+                 * مکمل Public URL موجود ہے۔
+                 *
+                 * اس لیے getPublicUrl()
+                 * دوبارہ استعمال نہیں کیا۔
                  */
 
                 image.src =
@@ -730,11 +803,6 @@ async function loadUpdates(){
                             "UPDATE IMAGE FAILED:",
                             this.src
                         );
-
-                        /*
-                         * Image خراب ہونے کی صورت
-                         * میں broken icon نہ دکھائیں۔
-                         */
 
                         this.style.display =
                             "none";
@@ -1119,6 +1187,7 @@ document
 
         }
 
+
         catch(error){
 
             console.error(
@@ -1172,5 +1241,7 @@ function cleanFileName(name){
 
 loadUpdates();
 
-</script></body>
+</script>
+
+</body>
 </html>
